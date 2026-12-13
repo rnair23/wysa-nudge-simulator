@@ -1,4 +1,4 @@
-Live demo: https://rnair23.github.io/Project/
+Live demo: [https://rnair23.github.io/Project/](https://rnair23.github.io/wysa-nudge-simulator/)
 
 Deployment is pending. The expected address uses the folder name `Project` because this checkout has no Git remote.
 
