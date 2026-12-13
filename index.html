@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <title>Personalised nudges | Wysa prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="nudge-engine.js" defer></script>
+  <script src="simulator.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="top-bar">
+      <h1>Personalised nudges</h1>
+      <p>Pick an example user, then click any day to see what Wysa would send, or why it would stay quiet.</p>
+      <button type="button" id="reset" class="reset">Reset</button>
+    </header>
+    <div class="panes">
+      <section class="pane" aria-labelledby="who-title">
+        <h2 id="who-title" class="pane-title"><span class="step">1</span> Who</h2>
+        <div class="pane-body">
+          <h3 id="picker-title">Pick an example user</h3>
+          <div id="users" class="users" role="group" aria-labelledby="picker-title"></div>
+
+          <section class="profile" aria-labelledby="profile-title">
+            <h3 id="profile-title">About this user</h3>
+            <p id="profile-summary" class="profile-summary"></p>
+            <dl id="facts" class="facts"></dl>
+            <details id="all-signals" class="disclosure">
+              <summary>All signals</summary>
+              <dl class="rows" id="remaining-signals"></dl>
+            </details>
+            <details id="why-signals" class="disclosure">
+              <summary>Why we use each signal</summary>
+              <dl class="rows">
+                <div><dt>Recent visits</dt><dd>How often they visit helps us tell when a nudge might add pressure or make it easier to come back.</dd></div>
+                <div><dt>Usual visit time and quiet hours</dt><dd>We look for a familiar time and avoid hours they’ve set aside.</dd></div>
+                <div><dt>Account age</dt><dd>Someone who just set up the app can get one small next step.</dd></div>
+                <div><dt>Helpful exercises and chat topics</dt><dd>We can suggest a familiar exercise inside the app when it fits a topic they allow.</dd></div>
+                <div><dt>Signs of distress</dt><dd>We pause routine nudges and check whether one support message is allowed.</dd></div>
+                <div><dt>Past nudges and preferences</dt><dd>We give people space when they ignore nudges and respect the limits they choose.</dd></div>
+              </dl>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <section class="pane action-pane" aria-labelledby="action-title">
+        <h2 id="action-title" class="pane-title"><span class="step">2</span> What we do</h2>
+        <div class="pane-body" id="action-body">
+          <noscript><p>Enable JavaScript to run this local simulator.</p></noscript>
+          <div class="calendar-header">
+            <h3>30-day calendar</h3>
+            <label class="switch">
+              <input type="checkbox" id="show-blocked" role="switch" aria-controls="calendar day-card">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>Show what guardrails blocked</span>
+            </label>
+          </div>
+          <ul class="legend" aria-label="Calendar key">
+            <li><span class="legend-mark sent" aria-hidden="true"><span class="bell"></span></span> Sent a nudge</li>
+            <li id="blocked-legend" hidden><span class="legend-mark blocked" aria-hidden="true"><span class="bell"></span></span> Nudge blocked</li>
+            <li><span class="legend-mark visited" aria-hidden="true"></span> Opened on their own</li>
+            <li><span class="legend-mark empty" aria-hidden="true"></span> Nothing happened</li>
+          </ul>
+          <div id="calendar" class="calendar" role="group" aria-label="30-day calendar, starting Monday">
+            <span class="weekday" aria-hidden="true">Mon</span><span class="weekday" aria-hidden="true">Tue</span>
+            <span class="weekday" aria-hidden="true">Wed</span><span class="weekday" aria-hidden="true">Thu</span>
+            <span class="weekday" aria-hidden="true">Fri</span><span class="weekday" aria-hidden="true">Sat</span>
+            <span class="weekday" aria-hidden="true">Sun</span>
+          </div>
+
+          <section id="day-card" class="day-card" aria-labelledby="day-heading">
+            <div class="day-info" aria-live="polite">
+              <h3 id="day-heading"></h3>
+              <dl class="day-explanation">
+                <div><dt>What happened</dt><dd id="day-action"></dd></div>
+                <div><dt>Why</dt><dd id="day-reason"></dd></div>
+              </dl>
+              <details id="day-details" class="disclosure" hidden>
+                <summary>Details</summary>
+                <dl id="day-meta" class="rows"></dl>
+              </details>
+            </div>
+            <div id="preview" class="preview" hidden></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="pane" aria-labelledby="evidence-title">
+        <h2 id="evidence-title" class="pane-title"><span class="step">3</span> Does it work</h2>
+        <div class="pane-body">
+          <section class="result" aria-labelledby="result-title">
+            <div class="result-heading">
+              <h3 id="result-title">What guardrails change</h3>
+              <p id="figure-label">Example only</p>
+            </div>
+            <dl id="result-counts" class="result-counts" aria-describedby="figure-label">
+              <div><dt>Without guardrails</dt><dd><span id="without-count" class="result-number"></span><span id="without-timing"></span></dd></div>
+              <div><dt>With guardrails</dt><dd><span id="with-count" class="result-number"></span><span id="with-timing"></span></dd></div>
+            </dl>
+            <p id="result-sentence" class="result-sentence"></p>
+          </section>
+
+          <section class="measurement" aria-labelledby="measurement-title">
+            <h3 id="measurement-title">What we would measure</h3>
+            <dl class="metric-groups">
+              <div><dt>Success</dt><dd><ul><li>Return within 7 days</li><li>Helpfulness rating</li></ul></dd></div>
+              <div><dt>Guardrails</dt><dd><ul><li>Mute or opt-out rate</li><li>Notifications turned off in phone settings</li><li>Nudges per user per week</li></ul></dd></div>
+              <div><dt>Test design</dt><dd>Randomly assign users who opt in to get guarded nudges or join a holdout group that receives no nudges.</dd></div>
+            </dl>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
